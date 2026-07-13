@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfriConnect Summit 2026 - Inscription &amp; Contact</title>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header>
+    <nav aria-label="Navigation principale">
+      <p><strong>AfriConnect Summit 2026</strong></p>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programme.html">Programme</a></li>
+        <li><a href="intervenants.html">Intervenants</a></li>
+        <li><a href="contact.html" aria-current="page">Inscription &amp; Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO INTERNE ===== -->
+    <section aria-labelledby="contact-title">
+      <nav aria-label="Fil d'Ariane">
+        <a href="index.html">Accueil</a> &gt; <span>Contact</span>
+      </nav>
+      <h1 id="contact-title">Inscription &amp; Contact</h1>
+    </section>
+
+    <!-- ===== FORMULAIRE D'INSCRIPTION ===== -->
+    <section aria-labelledby="formulaire-title">
+      <h2 id="formulaire-title">Formulaire d'inscription</h2>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Vos informations</legend>
+
+          <p>
+            <label for="nom">Nom complet</label><br>
+            <input type="text" id="nom" name="nom" required>
+          </p>
+
+          <p>
+            <label for="email">Adresse email</label><br>
+            <input type="email" id="email" name="email" required pattern="[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}">
+          </p>
+
+          <p>
+            <label for="telephone">Téléphone</label><br>
+            <input type="tel" id="telephone" name="telephone" required pattern="[0-9]{8,}" minlength="8">
+          </p>
+
+          <p>
+            <label for="participation">Type de participation</label><br>
+            <select id="participation" name="participation" required>
+              <option value="">-- Choisir --</option>
+              <option value="participant">Participant</option>
+              <option value="intervenant">Intervenant</option>
+              <option value="sponsor">Sponsor</option>
+              <option value="presse">Presse</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="pays">Pays africain</label><br>
+            <select id="pays" name="pays" required>
+              <option value="">-- Choisir --</option>
+              <option value="senegal">Sénégal</option>
+              <option value="ghana">Ghana</option>
+              <option value="mali">Mali</option>
+              <option value="kenya">Kenya</option>
+              <option value="maroc">Maroc</option>
+              <option value="rwanda">Rwanda</option>
+              <option value="nigeria">Nigéria</option>
+              <option value="afrique-du-sud">Afrique du Sud</option>
+              <option value="cote-d-ivoire">Côte d'Ivoire</option>
+              <option value="cameroun">Cameroun</option>
+              <option value="tunisie">Tunisie</option>
+              <option value="egypte">Égypte</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="message">Message / motivation</label><br>
+            <textarea id="message" name="message" required minlength="20" rows="5"></textarea>
+          </p>
+
+          <p>
+            <button type="submit">Envoyer mon inscription</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- ===== INFORMATIONS ===== -->
+    <aside aria-labelledby="infos-title">
+      <h2 id="infos-title">Informations pratiques</h2>
+      <p>Lieu : Centre international de conférences de Diamniadio, Dakar, Sénégal</p>
+      <p>Dates : du 12 au 14 novembre 2026</p>
+      <p>Email : contact@africonnectsummit.fake</p>
+      <p>Téléphone : +250 000 000 000</p>
+    </aside>
+
+    <!-- ===== FAQ EN ACCORDÉON (HTML pur via details/summary) ===== -->
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions fréquentes</h2>
+
+      <details>
+        <summary>Quand aura lieu la conférence ?</summary>
+        <p>AfriConnect Summit se tiendra du 12 au 14 novembre 2026 à Dakar, au Sénégal.</p>
+      </details>
+
+      <details>
+        <summary>Comment puis-je m'inscrire ?</summary>
+        <p>Remplissez le formulaire d'inscription ci-dessus avec vos informations et votre motivation.</p>
+      </details>
+
+      <details>
+        <summary>Le badge donne-t-il accès à toutes les sessions ?</summary>
+        <p>Oui, un badge standard donne accès à l'ensemble des sessions et ateliers des 3 jours.</p>
+      </details>
+
+      <details>
+        <summary>Puis-je proposer une intervention ?</summary>
+        <p>Oui, sélectionnez « Intervenant » dans le type de participation et détaillez votre proposition dans le message.</p>
+      </details>
+
+      <details>
+        <summary>Y a-t-il un tarif réduit pour les étudiants ?</summary>
+        <p>Oui, un tarif réduit est disponible sur présentation d'une carte étudiante valide le jour de l'événement.</p>
+      </details>
+
+    </section>
+
+    <!-- ===== CARTE ===== -->
+    <section aria-labelledby="carte-title">
+      <h2 id="carte-title">Nous trouver</h2>
+      <iframe
+        src="https://www.google.com/maps?q=Dakar,Senegal&output=embed"
+        width="100%"
+        height="400"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        title="Carte du lieu de la conférence AfriConnect Summit à Dakar">
+      </iframe>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div>
+      <h3>AfriConnect Summit</h3>
+      <p>La conférence tech panafricaine.</p>
+    </div>
+    <div>
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="programme.html">Programme</a></li>
+        <li><a href="intervenants.html">Intervenants</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Suivez-nous</h3>
+      <ul>
+        <li><a href="https://twitter.com">Twitter</a></li>
+        <li><a href="https://linkedin.com">LinkedIn</a></li>
+        <li><a href="https://instagram.com">Instagram</a></li>
+      </ul>
+    </div>
+    <p>&copy; 2026 AfriConnect Summit. Tous droits réservés.</p>
+  </footer>
+
+</body>
+</html>
