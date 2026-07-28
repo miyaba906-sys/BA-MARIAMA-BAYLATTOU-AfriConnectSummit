@@ -1,0 +1,714 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  background-color: #0d0f12;
+  color: #ffffff;
+}
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+              url('../images/hero.jpg1') center/cover no-repeat;
+}
+
+.hero-title {
+  color: #000000; /* Texte noir */
+  text-shadow: 0px 2px 10px rgba(255, 255, 255, 0.9), 
+               0px 0px 20px rgba(255, 255, 255, 0.8); /* Halo lumineux blanc derrière */
+ font-size: 2.8rem;
+  font-weight: 700;
+  max-width: 900px;
+  margin-bottom: 16px;
+  line-height: 1.2;
+} 
+ /*.hero-title {
+  color: #ffffff; /* Passe le texte en blanc clair 
+  font-size: 2.8rem;
+  font-weight: 700;
+  max-width: 900px;
+  margin-bottom: 16px;
+  line-height: 1.2;
+} */
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #e2e8f0;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+/* Décompte / Countdown */
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.time-card {
+  background: rgba(30, 41, 59, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 16px 24px;
+  min-width: 100px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.number {
+  font-size: 3rem;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 10px;
+}
+
+ /* Remplacez '.actions' par le nom de votre classe de conteneur */
+.actions {
+  display: flex !important;           /* Force le mode Flexbox */
+  flex-direction: row !important;     /* Force l'alignement horizontal */
+  justify-content: center !important; /* Centre horizontalement le groupe */
+  align-items: center !important;     /* Aligne verticalement les éléments */
+  gap: 20px !important;              /* Crée un espace de 20px entre les boutons */
+  margin-top: 30px !important;       /* Ajoute un espace au-dessus du groupe */
+  width: 100% !important;            /* S'assure que le conteneur prend toute la largeur */
+}
+
+/* S'assure que les boutons eux-mêmes n'ont pas de marges latérales gênantes */
+.actions .btn-submit, 
+.actions .btn-secondary {
+  margin: 0 !important;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(217, 119, 6, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.6);
+}
+
+.btn-secondary {
+  color: #ffffff;
+  text-decoration: underline;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.btn-secondary:hover {
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+    justify-content: space-between;
+  }
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  .time-card {
+    min-width: 70px;
+    padding: 10px 12px;
+  }
+  .number {
+    font-size: 2rem;
+  }
+}
+
+/* =========================================================
+   AFRICONNECT SUMMIT 2026 — style.css
+   Palette : nuit africaine (fond sombre) + ambre / émeraude / corail
+   Typo    : Bricolage Grotesque (titres) / IBM Plex Sans (corps) / IBM Plex Mono (data)
+   ========================================================= */
+
+/* ---------- 1. VARIABLES CSS ---------- */
+:root {
+  --color-bg: #0B0F1A;
+  --color-bg-alt: #12172A;
+  --color-text: #F5F3EF;
+  --color-text-muted: #A7ADC0;
+  --color-accent-gold: #F2A93B;
+  --color-accent-emerald: #1FAB89;
+  --color-accent-coral: #E85C41;
+  --color-border: #2A3149;
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 7rem;
+
+  --radius: 10px;
+  --radius-lg: 24px;
+  --shadow-card: 0 10px 30px rgba(0,0,0,0.35);
+  --transition: 0.25s ease;
+}
+
+/* Bascule automatique vers le mode clair selon la préférence système
+   (remplace le toggle JS impossible à réaliser sans script) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg: #FAF6ED;
+    --color-bg-alt: #F1ECDE;
+    --color-text: #14171F;
+    --color-text-muted: #5B5F6B;
+    --color-border: #E4DCC8;
+    --shadow-card: 0 10px 24px rgba(20,23,31,0.08);
+  }
+}
+
+/* ---------- 2. RESET & BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; border-radius: var(--radius); }
+a { color: var(--color-accent-gold); text-decoration: none; transition: color var(--transition); }
+a:hover, a:focus-visible { color: var(--color-accent-emerald); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; font-weight: 600; }
+h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: var(--space-md); }
+h3 { font-size: 1.25rem; margin-bottom: var(--space-xs); }
+p { color: var(--color-text-muted); }
+ul { list-style: none; }
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--color-accent-emerald);
+  outline-offset: 3px;
+}
+
+.woven-divider {
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    100deg,
+    var(--color-accent-gold) 0 18px,
+    var(--color-accent-emerald) 18px 36px,
+    var(--color-accent-coral) 36px 54px
+  );
+  opacity: 0.85;
+}
+
+/* ---------- 3. NAVIGATION (Flexbox #1) ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+header nav p { font-family: var(--font-display); color: var(--color-text); font-size: 1.1rem; letter-spacing: -0.01em; }
+header nav ul { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+header nav ul li a {
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+header nav ul li a:hover,
+header nav ul li a[aria-current="page"] {
+  color: var(--color-accent-gold);
+  border-bottom-color: var(--color-accent-gold);
+}
+
+/* ---------- 4. LAYOUT GÉNÉRAL DES SECTIONS ---------- */
+main > section, main > aside { max-width: 1280px; margin: 0 auto; padding: var(--space-lg) var(--space-md); }
+
+main nav[aria-label="Fil d'Ariane"] { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: var(--space-sm); }
+main nav[aria-label="Fil d'Ariane"] a { color: var(--color-text-muted); }
+main nav[aria-label="Fil d'Ariane"] a:hover { color: var(--color-accent-gold); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+main > section, main > aside { animation: fadeInUp 0.7s ease both; }
+main > section:nth-of-type(2) { animation-delay: 0.08s; }
+main > section:nth-of-type(3) { animation-delay: 0.16s; }
+main > section:nth-of-type(4) { animation-delay: 0.24s; }
+main > section:nth-of-type(5) { animation-delay: 0.32s; }
+main > section:nth-of-type(6) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  main > section, main > aside { animation: none; }
+}
+
+/* ---------- 5. HERO (page d'accueil) ---------- */
+section[aria-labelledby="hero-title"] {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+section[aria-labelledby="hero-title"] video.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+section[aria-labelledby="hero-title"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(31,171,137,0.18), transparent 45%),
+    radial-gradient(circle at 10% 80%, rgba(242,169,59,0.16), transparent 40%),
+    linear-gradient(180deg, rgba(11,15,26,0.55), rgba(11,15,26,0.88));
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (prefers-color-scheme: light) {
+  section[aria-labelledby="hero-title"]::before {
+    background:
+      radial-gradient(circle at 85% 20%, rgba(31,171,137,0.12), transparent 45%),
+      radial-gradient(circle at 10% 80%, rgba(242,169,59,0.10), transparent 40%),
+      linear-gradient(180deg, rgba(250,246,237,0.65), rgba(250,246,237,0.92));
+  }
+}
+
+section[aria-labelledby="hero-title"] p:first-of-type {
+  font-family: var(--font-mono);
+  color: var(--color-accent-emerald);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+section[aria-labelledby="hero-title"] p:nth-of-type(2) {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  display: inline-block;
+  width: fit-content;
+  background-color: var(--color-bg-alt);
+}
+
+section[aria-labelledby="hero-title"] p:last-of-type a {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+section[aria-labelledby="hero-title"] p:last-of-type a:first-child { background-color: var(--color-accent-coral); color: #fff; }
+section[aria-labelledby="hero-title"] p:last-of-type a:last-child { border: 1px solid var(--color-border); color: var(--color-text); }
+section[aria-labelledby="hero-title"] p:last-of-type a:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+
+/* ---------- 6. CHIFFRES CLÉS (CSS Grid #1) ---------- */
+section[aria-labelledby="chiffres-title"] ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+section[aria-labelledby="chiffres-title"] li {
+  font-family: var(--font-mono);
+  text-align: center;
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+section[aria-labelledby="chiffres-title"] li strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--color-accent-gold);
+}
+
+/* ---------- 7. POURQUOI PARTICIPER (Flexbox #2) ---------- */
+section[aria-labelledby="pourquoi-title"] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+section[aria-labelledby="pourquoi-title"] h2 { flex-basis: 100%; }
+section[aria-labelledby="pourquoi-title"] article {
+  flex: 1 1 260px;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  transition: transform var(--transition), border-color var(--transition);
+}
+section[aria-labelledby="pourquoi-title"] article i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent-gold);
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+}
+section[aria-labelledby="pourquoi-title"] article:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-accent-emerald);
+}
+
+/* ---------- 8. INTERVENANTS VEDETTES + GRILLE COMPLÈTE (CSS Grid #2) ---------- */
+section[aria-labelledby="vedettes-title"],
+section[aria-labelledby="grille-title"] {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+section[aria-labelledby="vedettes-title"] h2,
+section[aria-labelledby="grille-title"] h2 {
+  grid-column: 1 / -1;
+}
+section[aria-labelledby="vedettes-title"] p:last-of-type {
+  grid-column: 1 / -1;
+}
+
+section[aria-labelledby="vedettes-title"] article,
+section[aria-labelledby="grille-title"] article {
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+section[aria-labelledby="vedettes-title"] article:hover,
+section[aria-labelledby="grille-title"] article:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+section[aria-labelledby="vedettes-title"] article img,
+section[aria-labelledby="grille-title"] article img {
+  border-radius: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+section[aria-labelledby="vedettes-title"] article h3,
+section[aria-labelledby="vedettes-title"] article p,
+section[aria-labelledby="grille-title"] article h3,
+section[aria-labelledby="grille-title"] article p {
+  padding-inline: var(--space-sm);
+}
+section[aria-labelledby="vedettes-title"] article h3,
+section[aria-labelledby="grille-title"] article h3 {
+  margin-top: var(--space-sm);
+}
+section[aria-labelledby="vedettes-title"] article p:last-child,
+section[aria-labelledby="grille-title"] article p:last-child {
+  padding-bottom: var(--space-sm);
+}
+
+/* Grille des intervenants (page dédiée) : 3 colonnes desktop */
+section[aria-labelledby="grille-title"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- 9. SPONSORS (Flexbox #3, tailles différenciées) ---------- */
+section[aria-labelledby="sponsors-title"] {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+section[aria-labelledby="sponsors-title"] h2 { flex-basis: 100%; }
+
+.sponsor-tier {
+  flex: 1 1 240px;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-alt);
+}
+.sponsor-tier--or {
+  padding: var(--space-lg) var(--space-md);
+  border-color: var(--color-accent-gold);
+  border-width: 2px;
+}
+.sponsor-tier--argent {
+  padding: var(--space-md);
+}
+.sponsor-tier--bronze {
+  padding: var(--space-sm) var(--space-md);
+  opacity: 0.9;
+}
+
+.sponsor-tier__label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.sponsor-tier__logos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.sponsor-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-text);
+  transition: transform var(--transition), border-color var(--transition);
+}
+.sponsor-logo:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent-emerald);
+}
+.sponsor-tier--or .sponsor-logo i { color: var(--color-accent-gold); font-size: 1.4rem; }
+.sponsor-tier--argent .sponsor-logo i { color: var(--color-accent-emerald); font-size: 1.2rem; }
+.sponsor-tier--bronze .sponsor-logo i { color: var(--color-accent-coral); font-size: 1rem; }
+.sponsor-tier--or .sponsor-logo { font-size: 1.1rem; }
+.sponsor-tier--argent .sponsor-logo { font-size: 1rem; }
+.sponsor-tier--bronze .sponsor-logo { font-size: 0.9rem; }
+
+/* ---------- 10. FOOTER (Flexbox déjà couvert par nav ; colonnes ici) ---------- */
+footer {
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-alt);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  justify-content: space-between;
+}
+footer > * { max-width: 1280px; margin: 0 auto; }
+footer div { flex: 1 1 200px; }
+footer h3 { font-size: 1rem; margin-bottom: var(--space-sm); }
+footer ul li { margin-bottom: 0.4rem; }
+footer p {
+  width: 100%;
+  text-align: center;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+footer p a {
+  display: inline-block;
+  margin-top: var(--space-xs);
+}
+
+/* ---------- 11. PROGRAMME : tableaux des 3 jours ---------- */
+main > section[aria-labelledby^="jour"] table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+main > section[aria-labelledby^="jour"] caption {
+  text-align: left;
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+main > section[aria-labelledby^="jour"] th,
+main > section[aria-labelledby^="jour"] td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+main > section[aria-labelledby^="jour"] thead tr {
+  background-color: var(--color-accent-emerald);
+  color: #06231C;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+main > section[aria-labelledby^="jour"] tbody tr:nth-child(odd) {
+  background-color: var(--color-bg-alt);
+}
+main > section[aria-labelledby^="jour"] tbody tr:hover {
+  background-color: rgba(242,169,59,0.12);
+}
+
+/* Thématiques (CSS Grid 2x2) */
+article i {
+  font-size: 2rem;
+  color: #d97706; /* La même couleur dorée/orange que tes boutons */
+  margin-bottom: 12px;
+  display: block;
+}
+section[aria-labelledby="thematiques-title"] {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+section[aria-labelledby="thematiques-title"] h2 { grid-column: 1 / -1; }
+section[aria-labelledby="thematiques-title"] article {
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent-gold);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+
+/* ---------- 12. CONTACT : formulaire deux colonnes (Flexbox) ---------- */
+section[aria-labelledby="formulaire-title"] {
+  display: flex;
+}
+section[aria-labelledby="formulaire-title"] form {
+  flex: 2 1 400px;
+}
+main > aside[aria-labelledby="infos-title"] {
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  height: fit-content;
+}
+
+fieldset {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+}
+legend {
+  font-family: var(--font-display);
+  padding-inline: var(--space-xs);
+  color: var(--color-accent-gold);
+}
+label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+input, select, textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: var(--space-sm);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--color-accent-emerald); box-shadow: 0 0 0 3px rgba(31,171,137,0.2); }
+input:invalid:not(:placeholder-shown), textarea:invalid:not(:placeholder-shown) { border-color: var(--color-accent-coral); }
+input:valid:not(:placeholder-shown), textarea:valid:not(:placeholder-shown) { border-color: var(--color-accent-emerald); }
+
+button[type="submit"] {
+  background-color: var(--color-accent-coral);
+  color: #fff;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition);
+}
+button[type="submit"]:hover { background-color: var(--color-accent-gold); transform: translateY(-2px); }
+
+section[aria-labelledby="faq-title"] details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg-alt);
+  transition: border-color var(--transition);
+}
+section[aria-labelledby="faq-title"] details[open] { border-color: var(--color-accent-emerald); }
+section[aria-labelledby="faq-title"] summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; color: var(--color-text); list-style: none; }
+section[aria-labelledby="faq-title"] summary::-webkit-details-marker { display: none; }
+section[aria-labelledby="faq-title"] summary::after { content: "+"; float: right; color: var(--color-accent-gold); font-family: var(--font-mono); }
+section[aria-labelledby="faq-title"] details[open] summary::after { content: "\2212"; }
+section[aria-labelledby="faq-title"] details p { margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--color-border); }
+
+section[aria-labelledby="carte-title"] iframe { border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
+
+/* ---------- 13. RESPONSIVE ---------- */
+@media (max-width: 1199px) {
+  section[aria-labelledby="vedettes-title"], section[aria-labelledby="grille-title"] { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  section[aria-labelledby="chiffres-title"] ul { grid-template-columns: repeat(2, 1fr); }
+  section[aria-labelledby="thematiques-title"] { grid-template-columns: 1fr; }
+  section[aria-labelledby="formulaire-title"] { flex-direction: column; }
+  header nav ul { gap: var(--space-sm); }
+}
+@media (max-width: 375px) {
+  section[aria-labelledby="vedettes-title"], section[aria-labelledby="grille-title"] { grid-template-columns: 1fr; }
+  section[aria-labelledby="chiffres-title"] ul { grid-template-columns: 1fr; }
+  section[aria-labelledby="sponsors-title"] { flex-direction: column; }
+  main > section, main > aside { padding: var(--space-md) var(--space-sm); }
+}
