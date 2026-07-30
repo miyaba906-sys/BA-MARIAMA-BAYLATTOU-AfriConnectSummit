@@ -1,4 +1,6 @@
-* {
+
+
+{
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -20,7 +22,7 @@ body {
   text-align: center;
   padding: 40px 20px;
   background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
-              url('../images/hero.jpg1') center/cover no-repeat;
+              url('../images/hero.jpg1.jpg') center/cover no-repeat;
 }
 
 .hero-title {
@@ -31,16 +33,16 @@ body {
   font-weight: 700;
   max-width: 900px;
   margin-bottom: 16px;
-  line-height: 1.2;
+  line-height: 1.2; 
 } 
- /*.hero-title {
-  color: #ffffff; /* Passe le texte en blanc clair 
+ /*.hero-title */{
+  color: #ffffff; /* Passe le texte en blanc clair */
   font-size: 2.8rem;
   font-weight: 700;
   max-width: 900px;
   margin-bottom: 16px;
   line-height: 1.2;
-} */
+} 
 
 .hero-subtitle {
   font-size: 1.2rem;
@@ -49,7 +51,7 @@ body {
   font-weight: 400;
 }
 
-/* Décompte / Countdown */
+/* Décompte / Countdown*/ 
 .countdown-grid {
   display: flex;
   justify-content: center;
@@ -82,7 +84,7 @@ body {
   margin-top: 10px;
 }
 
- /* Remplacez '.actions' par le nom de votre classe de conteneur */
+ /* Remplacez '.actions' par le nom de votre classe de conteneur*/ 
 .actions {
   display: flex !important;           /* Force le mode Flexbox */
   flex-direction: row !important;     /* Force l'alignement horizontal */
@@ -90,7 +92,7 @@ body {
   align-items: center !important;     /* Aligne verticalement les éléments */
   gap: 20px !important;              /* Crée un espace de 20px entre les boutons */
   margin-top: 30px !important;       /* Ajoute un espace au-dessus du groupe */
-  width: 100% !important;            /* S'assure que le conteneur prend toute la largeur */
+  width: 100% !important;            /* S'assure que le conteneur prend toute la largeur*/ 
 }
 
 /* S'assure que les boutons eux-mêmes n'ont pas de marges latérales gênantes */
@@ -145,6 +147,62 @@ body {
     font-size: 2rem;
   }
 }
+/* ================= 1. VARIABLES CSS & THÈMES ================= */
+
+/* Mode Clair (Par défaut) */
+:root,
+[data-theme="light"] {
+  --color-bg: #FAF6ED;
+  --color-bg-alt: #F1ECDE;
+  --color-text: #14171F;
+  --color-text-muted: #5B5F6B;
+  --color-accent-gold: #F2A93B;
+  --color-accent-emerald: #1FAB89;
+  --color-accent-coral: #E85C41;
+  --color-border: #E4DCC8;
+  --shadow-card: 0 10px 24px rgba(20, 23, 31, 0.08);
+
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 7rem;
+
+  --radius: 10px;
+  --radius-lg: 24px;
+  --transition: 0.25s ease;
+}
+/* Dark/Light mode piloté par JavaScript via l'attribut data-theme sur <html>,
+   avec sauvegarde dans localStorage (voir js/main.js) */
+:root[data-theme="light"] {
+  --color-bg: #FAF6ED;
+  --color-bg-alt: #F1ECDE;
+  --color-text: #14171F;
+  --color-text-muted: #5B5F6B;
+  --color-border: #E4DCC8;
+  --shadow-card: 0 10px 24px rgba(20,23,31,0.08);
+}
+/* Mode Sombre (Activé par le JS via data-theme="dark") 
+[data-theme="dark"] {
+  --color-bg: #0B0F1A;
+  --color-bg-alt: #12172A;
+  --color-text: #F5F3EF;
+  --color-text-muted: #A7ADC0;
+  --color-border: #2A3149;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Application globale des couleurs */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color var(--transition), color var(--transition);
+}
+
 
 /* =========================================================
    AFRICONNECT SUMMIT 2026 — style.css
@@ -152,7 +210,7 @@ body {
    Typo    : Bricolage Grotesque (titres) / IBM Plex Sans (corps) / IBM Plex Mono (data)
    ========================================================= */
 
-/* ---------- 1. VARIABLES CSS ---------- */
+/* ---------- 1. VARIABLES CSS ---------- 
 :root {
   --color-bg: #0B0F1A;
   --color-bg-alt: #12172A;
@@ -176,11 +234,10 @@ body {
   --radius: 10px;
   --radius-lg: 24px;
   --shadow-card: 0 10px 30px rgba(0,0,0,0.35);
-  --transition: 0.25s ease;
+  --transition: 0.25s ease; 
 }
-
 /* Bascule automatique vers le mode clair selon la préférence système
-   (remplace le toggle JS impossible à réaliser sans script) */
+   (remplace le toggle JS impossible à réaliser sans script)  
 @media (prefers-color-scheme: light) {
   :root {
     --color-bg: #FAF6ED;
@@ -191,6 +248,7 @@ body {
     --shadow-card: 0 10px 24px rgba(20,23,31,0.08);
   }
 }
+
 
 /* ---------- 2. RESET & BASE ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -231,7 +289,7 @@ select:focus-visible, textarea:focus-visible, summary:focus-visible {
   opacity: 0.85;
 }
 
-/* ---------- 3. NAVIGATION (Flexbox #1) ---------- */
+/* ---------- 3. NAVIGATION (Flexbox #1) ----------*/ 
 header {
   position: sticky;
   top: 0;
@@ -562,8 +620,96 @@ footer p a {
   display: inline-block;
   margin-top: var(--space-xs);
 }
+/* Conteneur des boutons */
+.jours-container {
+    display: flex;
+    justify-content: center; /* Centre les boutons au milieu */
+    gap: 20px;               /* Ajoute un petit espacement entre eux */
+    margin: 30px 0;          /* Un peu d'espace vertical autour */
+}
 
-/* ---------- 11. PROGRAMME : tableaux des 3 jours ---------- */
+/* Style des boutons en "très gros" */
+.jour-btn {
+    font-size: 1.5rem;       /* Augmente la taille du texte */
+    padding: 15px 35px;      /* Donne du volume au bouton */
+    border-radius: 8px;      /* Arrondit légèrement les coins */
+    cursor: pointer;
+    font-weight: bold;
+    /* Conserve tes couleurs actuelles (fond vert, bordures, etc.) */
+}
+/* Hero interne & Fil d'Ariane */
+.hero-interne {
+    padding: 20px 0;
+}
+.breadcrumb {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+.breadcrumb a {
+    color: #0d9488; /* Votre couleur de lien */
+    text-decoration: none;
+}
+
+/* Onglets JS */
+.tabs-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tab-btn {
+    padding: 10px 20px;
+    border: 1px solid #0d9488;
+    background-color: transparent;
+    color: #0d9488;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+.tab-btn.active, .tab-btn:hover {
+    background-color: #0d9488;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+/* Style de table alterné */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.schedule-table th {
+    background-color: #0d9488;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+.schedule-table td {
+    padding: 12px;
+}
+.schedule-table tbody tr:nth-child(odd) {
+    background-color: #f4ece1; /* Alternance couleur claire */
+}
+.schedule-table tbody tr:nth-child(even) {
+    background-color: #e8ded1; /* Alternance seconde teinte */
+}
+
+
+/* Responsive pour écrans mobiles */
+@media (max-width: 768px) {
+    .thematiques-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- 11. PROGRAMME : tableaux des 3 jours ---------- 
 main > section[aria-labelledby^="jour"] table {
   width: 100%;
   border-collapse: collapse;
@@ -596,7 +742,7 @@ main > section[aria-labelledby^="jour"] tbody tr:nth-child(odd) {
 }
 main > section[aria-labelledby^="jour"] tbody tr:hover {
   background-color: rgba(242,169,59,0.12);
-}
+} */
 
 /* Thématiques (CSS Grid 2x2) */
 article i {
